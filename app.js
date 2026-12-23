@@ -1,3 +1,5 @@
+import { renderProjectCard } from './js/project-card.js';
+
 const root = document.documentElement;
 const themeToggle = document.querySelector('#theme-toggle');
 const systemDarkMode = window.matchMedia('(prefers-color-scheme: dark)');
@@ -19,6 +21,7 @@ const renderTheme = () => {
   const theme = selectedTheme ?? (systemDarkMode.matches ? 'dark' : 'light');
   const isDark = theme === 'dark';
 
+  root.classList.toggle('dark-mode', isDark);
   root.dataset.theme = theme;
   themeToggle.setAttribute('aria-label', '다크 모드');
   themeToggle.setAttribute('aria-pressed', String(isDark));
@@ -180,33 +183,6 @@ const githubUsername = 'Jekt-o';
 const projectsApi = `https://api.github.com/users/${githubUsername}/repos?sort=updated&per_page=100`;
 const projectsOutput = document.querySelector('#projects-output');
 const projectsAnnouncement = document.querySelector('#projects-announcement');
-const formatStars = new Intl.NumberFormat('ko-KR');
-const htmlEntities = {
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  '"': '&quot;',
-  "'": '&#39;',
-};
-
-const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => htmlEntities[character]);
-
-const renderProjectCard = ({ name, description, language, stargazers_count: stars }) => {
-  const url = `https://github.com/${githubUsername}/${encodeURIComponent(name)}`;
-
-  return `
-    <article class="project-card">
-      <h3>${escapeHtml(name)}</h3>
-      <p>${escapeHtml(description || '저장소 설명이 없습니다.')}</p>
-      <div class="project-meta">
-        <span class="project-language">${escapeHtml(language || '언어 미표시')}</span>
-        <span class="project-stars">별 ${formatStars.format(stars ?? 0)}</span>
-      </div>
-      <a class="project-link" href="${url}" aria-label="GitHub에서 ${escapeHtml(name)} 보기">
-        저장소 보기 <span aria-hidden="true">↗</span>
-      </a>
-    </article>`;
-};
 
 let projectState = { status: 'idle', repositories: [] };
 
@@ -215,7 +191,8 @@ const renderProjects = () => {
   let announcement;
 
   if (status === 'success') {
-    projectsOutput.innerHTML = `<div class="project-grid">${repositories.map(renderProjectCard).join('')}</div>`;
+    const cards = repositories.map((repository) => renderProjectCard(repository, githubUsername));
+    projectsOutput.innerHTML = `<div class="project-grid">${cards.join('')}</div>`;
     announcement = `프로젝트 ${repositories.length}개를 불러왔습니다.`;
   } else if (status === 'error') {
     announcement = '프로젝트를 불러올 수 없습니다.';
