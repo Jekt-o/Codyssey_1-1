@@ -249,10 +249,11 @@ const loadProjects = async () => {
       throw new Error(`GitHub API: ${response.status}`);
     }
 
-    const repositories = await response.json();
-    if (!Array.isArray(repositories)) {
+    const data = await response.json();
+    if (!Array.isArray(data)) {
       throw new Error('Unexpected GitHub API response');
     }
+    const repositories = data.filter(({ archived }) => !archived);
     projectState = { status: repositories.length ? 'success' : 'empty', repositories };
   } catch {
     projectState = { status: 'error', repositories: [] };
