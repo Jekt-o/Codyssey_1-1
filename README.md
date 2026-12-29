@@ -53,6 +53,11 @@ Jekt-o의 반응형 포트폴리오입니다. HTML, CSS, JavaScript를 사용해
 | --- | --- | --- |
 | ![데스크톱 화면](screenshots/desktop.jpg) | ![모바일 화면](screenshots/mobile.jpg) | ![다크 모드 화면](screenshots/dark.jpg) |
 
+| 로딩 상태 | 오류 상태 |
+| --- | --- |
+| GitHub 응답을 기다리는 중 | GitHub API 요청 실패 후 재시도 가능 |
+| ![‘프로젝트를 불러오는 중…’ 안내가 표시된 화면](screenshots/projects-loading.jpg) | ![‘프로젝트를 불러올 수 없습니다.’ 안내와 다시 시도 버튼이 표시된 화면](screenshots/projects-error.jpg) |
+
 첫 화면의 작업 공간 이미지는 ImageGen으로 제작했습니다. 소개의 프로필 이미지는 공개 GitHub 아바타를 사용했습니다.
 
 ## 과제 목표와 구현 설명
@@ -80,11 +85,6 @@ Jekt-o의 반응형 포트폴리오입니다. HTML, CSS, JavaScript를 사용해
 ### 6. 이벤트 → 상태 변경 → 화면 업데이트
 
 선택한 테마와 화면 색이 일치하도록 상태를 먼저 바꾸고 화면에 반영했습니다. 다크 모드 버튼을 누르면 `selectedTheme`이 바뀌고, `renderTheme()`이 `dark-mode` 클래스와 `data-theme` 값을 갱신해서 CSS 색상이 달라집니다. 이처럼 사용자 행동이 상태를 바꾸고 화면이 그 상태를 반영한다는 흐름은 React의 렌더링을 이해하는 기초가 됩니다.
-
-| 로딩 상태 | 오류 상태 |
-| --- | --- |
-| GitHub 응답을 기다리는 중 | GitHub API 요청 실패 후 재시도 가능 |
-| ![‘프로젝트를 불러오는 중…’ 안내가 표시된 화면](screenshots/projects-loading.jpg) | ![‘프로젝트를 불러올 수 없습니다.’ 안내와 다시 시도 버튼이 표시된 화면](screenshots/projects-error.jpg) |
 
 ## 보너스 과제
 
