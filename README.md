@@ -74,6 +74,24 @@ Jekt-o의 반응형 포트폴리오입니다. HTML, CSS, JavaScript를 사용해
 
 버튼과 클릭 동작을 자바스크립트에서 관리하기 위해 `querySelector('#menu-toggle')`로 햄버거 버튼을 찾고, `addEventListener`로 클릭 이벤트를 연결했습니다. 버튼을 누르면 메뉴의 `active` 클래스가 바뀌면서 화면에서 메뉴가 열리거나 닫힙니다.
 
+#### DOM과 햄버거 메뉴
+
+DOM(Document Object Model, 문서 객체 모델)은 브라우저가 HTML을 읽어서 만든 문서 구조입니다. 메뉴 안에 링크가 들어 있는 것처럼 요소들이 부모·자식 관계로 연결됩니다. 자바스크립트는 `document`를 통해 이 구조에서 원하는 요소를 찾고 바꿀 수 있습니다.
+
+```js
+const siteNav = document.querySelector('#site-nav');
+const menuToggle = document.querySelector('#menu-toggle');
+
+menuToggle.addEventListener('click', () => {
+  const isOpen = siteNav.classList.toggle('active');
+  renderMenu(isOpen);
+});
+```
+
+1. **DOM 요소 선택** — `querySelector()`로 메뉴와 햄버거 버튼을 찾습니다.
+2. **이벤트 연결** — `addEventListener()`로 버튼을 눌렀을 때 실행할 동작을 연결합니다.
+3. **DOM 조작** — `classList.toggle()`로 메뉴에 `active` 클래스를 붙이거나 뗍니다. CSS가 그 클래스에 맞춰 메뉴를 보여주거나 숨기고, `renderMenu()`는 버튼의 `aria-expanded`를 갱신해 메뉴가 열렸는지 알립니다.
+
 ### 4. 화살표 함수, 구조분해 할당, map과 filter
 
 필터 조건을 짧게 표현하기 위해 화살표 함수를 썼고, 구조분해 할당으로 저장소 객체에서 `archived`나 `name`처럼 필요한 속성을 바로 꺼냈습니다. `filter()`로 보관된 저장소를 제외한 뒤 `map()`으로 남은 저장소마다 카드를 하나씩 만들었습니다. 이렇게 하면 표시할 대상을 고르는 단계와 카드를 만드는 단계가 코드에서 분명하게 드러납니다.
