@@ -81,6 +81,8 @@ Jekt-o의 반응형 포트폴리오입니다. HTML, CSS, JavaScript를 사용해
 
 선택한 테마와 화면 색이 일치하도록 상태를 먼저 바꾸고 화면에 반영했습니다. 다크 모드 버튼을 누르면 `selectedTheme`이 바뀌고, `renderTheme()`이 `dark-mode` 클래스와 `data-theme` 값을 갱신해서 CSS 색상이 달라집니다. 이처럼 사용자 행동이 상태를 바꾸고 화면이 그 상태를 반영한다는 흐름은 React의 렌더링을 이해하는 기초가 됩니다.
 
+![프로젝트 영역에 ‘프로젝트를 불러오는 중…’ 안내가 표시된 화면](screenshots/projects-loading.jpg)
+
 ## 보너스 과제
 
 ### 시스템 다크 모드 감지
