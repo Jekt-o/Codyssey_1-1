@@ -78,6 +78,29 @@ Jekt-o의 반응형 포트폴리오입니다. HTML, CSS, JavaScript를 사용해
 
 필터 조건을 짧게 표현하기 위해 화살표 함수를 썼고, 구조분해 할당으로 저장소 객체에서 `archived`나 `name`처럼 필요한 속성을 바로 꺼냈습니다. `filter()`로 보관된 저장소를 제외한 뒤 `map()`으로 남은 저장소마다 카드를 하나씩 만들었습니다. 이렇게 하면 표시할 대상을 고르는 단계와 카드를 만드는 단계가 코드에서 분명하게 드러납니다.
 
+#### 구조분해 할당
+
+구조분해 할당은 객체나 배열에서 필요한 값을 꺼내 변수에 담는 문법입니다.
+
+```js
+const repository = { name: 'Codyssey_1-1', language: 'JavaScript' };
+const { name, language } = repository;
+```
+
+`name`에는 `'Codyssey_1-1'`, `language`에는 `'JavaScript'`가 들어갑니다. 이렇게 꺼내면 `repository.name`과 `repository.language`처럼 객체 이름을 매번 반복해서 적을 필요가 줄어듭니다.
+
+#### 배열 메서드 `filter()`와 `map()`
+
+포트폴리오에서는 GitHub API에서 받은 저장소 배열을 `filter()`로 선별한 뒤, `map()`으로 화면에 보여줄 카드로 변환합니다.
+
+```js
+const repositories = data.filter(({ archived }) => !archived);
+const cards = repositories.map((repository) => renderProjectCard(repository, githubUsername));
+```
+
+- `filter()`는 조건을 만족하는 항목만 새 배열에 담습니다. `{ archived }`로 각 저장소의 보관 여부를 꺼내고, `!archived`가 참인 저장소만 남깁니다.
+- `map()`은 각 항목을 함수로 변환해 그 결과를 새 배열에 담습니다. 여기서는 `renderProjectCard()`가 남은 저장소마다 카드 HTML을 하나씩 만듭니다.
+
 ### 5. GitHub API와 비동기 처리
 
 실제 공개 저장소를 보여주기 위해 `fetch`로 GitHub API를 호출했습니다. `async/await`를 쓰면 응답을 기다리고 처리하는 순서를 코드에서 따라가기 쉽습니다. 사용자가 진행 상황을 알 수 있도록 기다리는 동안에는 로딩 안내를, 응답에 따라 카드 목록이나 빈 목록 안내를, 실패하면 오류 메시지와 다시 시도 버튼을 표시했습니다.
